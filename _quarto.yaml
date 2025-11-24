@@ -1,0 +1,22 @@
+project:
+  type: website
+
+website:
+  title: "Meu Blog de Atividades"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - text: Atividades
+        menu:
+          - text: Atividade 1
+            href: 2025-02-14-atividade1.qmd
+          - text: Atividade 2
+            href: 2025-02-14-atividade2.qmd
+          - text: Atividade 3
+            href: 2025-02-14-atividade3.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true

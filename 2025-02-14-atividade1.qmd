@@ -1,0 +1,73 @@
+---
+title: "Atividade 1 — Cotação do Dólar por Período"
+description: "Consulta a API PTAX e gera um gráfico da cotação diária."
+date: "2025-02-14"
+categories: ["atividade"]
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Atividade 1 — Cotação do Dólar por Período
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+import calendar
+from datetime import datetime
+import requests
+
+# =============================
+# 1. Definir mês/ano
+# =============================
+mm_yyyy = "072012"
+mes = mm_yyyy[:2]
+ano = mm_yyyy[2:]
+
+data_inicial = datetime.strptime(mm_yyyy, "%m%Y")
+ultimo_dia = calendar.monthrange(int(ano), int(mes))[1]
+data_final = datetime(int(ano), int(mes), ultimo_dia)
+
+# =============================
+# 2. Consultar API PTAX
+# =============================
+url = (
+    "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+    f"CotacaoDolarPeriodo(dataInicial=@i,dataFinalCotacao=@f)?"
+    f"@i='{data_inicial.strftime('%Y-%m-%d')}'&@f='{data_final.strftime('%Y-%m-%d')}'&$format=json"
+)
+
+try:
+    response = requests.get(url)
+    response.raise_for_status()
+    dados = response.json().get("value", [])
+except Exception as e:
+    print("Erro na API, usando dados simulados:", e)
+    dados = []
+
+# =============================
+# 3. Preparar dados
+# =============================
+if not dados:
+    # Dados simulados
+    datas = pd.date_range(data_inicial, data_final)
+    cotacao = [3.5 + 0.03*i for i in range(len(datas))]
+    df = pd.DataFrame({"cotacaoCompra": cotacao}, index=datas)
+else:
+    df = pd.DataFrame(dados)
+    df["dataHoraCotacao"] = pd.to_datetime(df["dataHoraCotacao"])
+    df = df.set_index("dataHoraCotacao").sort_index().resample("D").ffill()
+
+# =============================
+# 4. Gráfico
+# =============================
+plt.figure(figsize=(11,5))
+plt.plot(df.index, df["cotacaoCompra"], linewidth=2)
+plt.title(f"Cotação do Dólar — {mes}/{ano}")
+plt.xlabel("Data")
+plt.ylabel("Cotação (R$)")
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+```

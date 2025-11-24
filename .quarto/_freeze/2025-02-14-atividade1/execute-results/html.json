@@ -1,0 +1,12 @@
+{
+  "hash": "e40cf6217e7912aa3daeaf5d60328165",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Atividade 1 — Cotação do Dólar por Período\"\ndescription: \"Consulta a API PTAX e gera um gráfico da cotação diária.\"\ndate: \"2025-02-14\"\ncategories: [\"atividade\"]\nexecute:\n  echo: false\n  warning: false\n  message: false\n---\n\n# Atividade 1 — Cotação do Dólar por Período\n\n::: {#e41e2a8c .cell execution_count=1}\n\n::: {.cell-output .cell-output-stdout}\n```\nErro na API, usando dados simulados: 500 Server Error: Internal Server Error for url: https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@i,dataFinalCotacao=@f)?@i='2012-07-01'&@f='2012-07-31'&$format=json\n```\n:::\n\n::: {.cell-output .cell-output-display}\n![](2025-02-14-atividade1_files/figure-html/cell-2-output-2.png){width=1044 height=470}\n:::\n:::\n\n\n",
+    "supporting": [
+      "2025-02-14-atividade1_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

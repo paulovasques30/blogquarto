@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c9e14db07b6400a8793f26aed79b32d9 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c9e14db07b6400a8793f26aed79b32d9" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c9e14db07b6400a8793f26aed79b32d9 = L.map(
+                "map_c9e14db07b6400a8793f26aed79b32d9",
+                {
+                    center: [-23.623, -46.675],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d3bc5c666a11fe267ba20821a4c1b2ef = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d3bc5c666a11fe267ba20821a4c1b2ef.addTo(map_c9e14db07b6400a8793f26aed79b32d9);
+        
+    
+            var marker_84ecfcfa236a23bf67dcce6a71e02aa6 = L.marker(
+                [-23.623, -46.675],
+                {
+}
+            ).addTo(map_c9e14db07b6400a8793f26aed79b32d9);
+        
+    
+            var icon_33094bcfbda22433e4b19219c18833f3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b96aaa42a512fedd233faafb6ebc89bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_463746782a39a407dcc00917576f49f1 = $(`<div id="html_463746782a39a407dcc00917576f49f1" style="width: 100.0%; height: 100.0%;">Terminal Santo Amaro</div>`)[0];
+                popup_b96aaa42a512fedd233faafb6ebc89bc.setContent(html_463746782a39a407dcc00917576f49f1);
+            
+        
+
+        marker_84ecfcfa236a23bf67dcce6a71e02aa6.bindPopup(popup_b96aaa42a512fedd233faafb6ebc89bc)
+        ;
+
+        
+    
+    
+                marker_84ecfcfa236a23bf67dcce6a71e02aa6.setIcon(icon_33094bcfbda22433e4b19219c18833f3);
+            
+    
+            var marker_b93c6992e73d0e9e9c2a783b9860efe1 = L.marker(
+                [-23.63, -46.68],
+                {
+}
+            ).addTo(map_c9e14db07b6400a8793f26aed79b32d9);
+        
+    
+            var icon_33e54a67ec05e7ef23ab215ebb923f32 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0b5f0456a904b2c9dd80a5bd6a12b00e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a21872a18a7195a187fb79de8362220e = $(`<div id="html_a21872a18a7195a187fb79de8362220e" style="width: 100.0%; height: 100.0%;">Parada 2</div>`)[0];
+                popup_0b5f0456a904b2c9dd80a5bd6a12b00e.setContent(html_a21872a18a7195a187fb79de8362220e);
+            
+        
+
+        marker_b93c6992e73d0e9e9c2a783b9860efe1.bindPopup(popup_0b5f0456a904b2c9dd80a5bd6a12b00e)
+        ;
+
+        
+    
+    
+                marker_b93c6992e73d0e9e9c2a783b9860efe1.setIcon(icon_33e54a67ec05e7ef23ab215ebb923f32);
+            
+    
+            var marker_d276602124a3a54fc03a55a843b85087 = L.marker(
+                [-23.635, -46.685],
+                {
+}
+            ).addTo(map_c9e14db07b6400a8793f26aed79b32d9);
+        
+    
+            var icon_1aa3fc7105afc156500add31ce786f0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_28428cea7c5fab35130026e675d72cc3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16cf153172ec19f19fe61ffb9f425473 = $(`<div id="html_16cf153172ec19f19fe61ffb9f425473" style="width: 100.0%; height: 100.0%;">Unisa Campus 1</div>`)[0];
+                popup_28428cea7c5fab35130026e675d72cc3.setContent(html_16cf153172ec19f19fe61ffb9f425473);
+            
+        
+
+        marker_d276602124a3a54fc03a55a843b85087.bindPopup(popup_28428cea7c5fab35130026e675d72cc3)
+        ;
+
+        
+    
+    
+                marker_d276602124a3a54fc03a55a843b85087.setIcon(icon_1aa3fc7105afc156500add31ce786f0a);
+            
+</script>
+</html>

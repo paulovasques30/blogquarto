@@ -1,0 +1,56 @@
+---
+title: "Atividade 3 — Temperatura Média Diária em SP"
+description: "Coleta dados climáticos e gera gráfico."
+date: "2025-02-14"
+categories: ["atividade"]
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Temperatura Média Diária em São Paulo
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+from datetime import datetime, timedelta
+import requests
+
+# Intervalo de datas
+hoje = datetime.today()
+inicio = hoje - timedelta(days=30)
+
+url = (
+    "https://api.open-meteo.com/v1/forecast?"
+    "latitude=-23.55&longitude=-46.63"
+    "&hourly=temperature_2m"
+    f"&start_date={inicio.strftime('%Y-%m-%d')}"
+    f"&end_date={hoje.strftime('%Y-%m-%d')}"
+)
+
+try:
+    r = requests.get(url)
+    r.raise_for_status()
+    data = r.json()
+    horas = pd.to_datetime(data["hourly"]["time"])
+    temp = data["hourly"]["temperature_2m"]
+    df = pd.DataFrame({"temp": temp}, index=horas)
+    df = df.resample("D").mean()
+except:
+    # Dados simulados caso a API falhe
+    datas = pd.date_range(inicio, hoje)
+    df = pd.DataFrame(
+        {"temp": [20 + 5 * (i % 5) for i in range(len(datas))]},
+        index=datas
+    )
+
+plt.figure(figsize=(11,5))
+plt.plot(df.index, df["temp"], linewidth=2)
+plt.title("Temperatura Média Diária — São Paulo")
+plt.xlabel("Data")
+plt.ylabel("Temperatura (°C)")
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+```

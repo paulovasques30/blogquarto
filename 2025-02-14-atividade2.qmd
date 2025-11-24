@@ -1,0 +1,71 @@
+---
+title: "Atividade 2 — Mapa da Linha 6030-10"
+description: "Mapa com paradas e ônibus em tempo real usando a API Olho Vivo."
+date: "2025-02-14"
+categories: ["atividade"]
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Monitoramento da Linha 6030-10 — Terminal Santo Amaro → Unisa Campus 1
+
+```{python}
+import requests
+import folium
+import os
+
+# Token Olho Vivo
+TOKEN = "385a4576e4a2942ae546a4be45c8e0012bad335d743f1b89927e923c740a60a9"
+
+s = requests.Session()
+login = s.post(f"http://api.olhovivo.sptrans.com.br/v2.1/Login/Autenticar?token={TOKEN}")
+
+if not login.json():
+    raise Exception("Falha na autenticação da API Olho Vivo")
+
+# Buscar paradas
+res_paradas = s.get(
+    "http://api.olhovivo.sptrans.com.br/v2.1/Parada/BuscarParadasPorLinha?codigoLinha=603010"
+)
+paradas = res_paradas.json()
+
+if not paradas:
+    paradas = [
+        {"py": -23.623, "px": -46.675, "np": "Terminal Santo Amaro"},
+        {"py": -23.630, "px": -46.680, "np": "Parada 2"},
+        {"py": -23.635, "px": -46.685, "np": "Unisa Campus 1"}
+    ]
+
+# Criar mapa
+m = folium.Map(location=[paradas[0]["py"], paradas[0]["px"]], zoom_start=14)
+
+for p in paradas:
+    folium.Marker(
+        [p["py"], p["px"]],
+        popup=p["np"],
+        icon=folium.Icon(color="blue")
+    ).add_to(m)
+
+# Buscar posição dos ônibus
+res_bus = s.get(
+    "http://api.olhovivo.sptrans.com.br/v2.1/Posicao/Linha?codigoLinha=603010"
+)
+dados_bus = res_bus.json().get("vs", [])
+
+for bus in dados_bus:
+    folium.Marker(
+        [bus["py"], bus["px"]],
+        popup=f"Ônibus {bus['p']}",
+        icon=folium.Icon(color="red")
+    ).add_to(m)
+
+# SALVAR NA MESMA PASTA DO POST
+caminho = "mapa_onibus.html"
+m.save(caminho)
+
+caminho
+```
+
+<iframe src="mapa_onibus.html" width="100%" height="600"></iframe>

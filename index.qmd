@@ -1,0 +1,6 @@
+---
+title: "Página Inicial"
+---
+
+# Meu Blog
+Escolha uma atividade no menu acima.

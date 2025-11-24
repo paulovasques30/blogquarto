@@ -1,0 +1,30 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Página Inicial",
+    "section": "",
+    "text": "Meu Blog\nEscolha uma atividade no menu acima."
+  },
+  {
+    "objectID": "2025-02-14-atividade2.html",
+    "href": "2025-02-14-atividade2.html",
+    "title": "Atividade 2 — Mapa da Linha 6030-10",
+    "section": "",
+    "text": "Monitoramento da Linha 6030-10 — Terminal Santo Amaro → Unisa Campus 1\n\n\n'mapa_onibus.html'"
+  },
+  {
+    "objectID": "2025-02-14-atividade1.html",
+    "href": "2025-02-14-atividade1.html",
+    "title": "Atividade 1 — Cotação do Dólar por Período",
+    "section": "",
+    "text": "Atividade 1 — Cotação do Dólar por Período\n\n\nErro na API, usando dados simulados: 500 Server Error: Internal Server Error for url: https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@i,dataFinalCotacao=@f)?@i='2012-07-01'&@f='2012-07-31'&$format=json"
+  },
+  {
+    "objectID": "2025-02-14-atividade3.html",
+    "href": "2025-02-14-atividade3.html",
+    "title": "Atividade 3 — Temperatura Média Diária em SP",
+    "section": "",
+    "text": "Temperatura Média Diária em São Paulo"
+  }
+]
