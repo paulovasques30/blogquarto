@@ -1,6 +1,6 @@
 ---
-title: "Atividade 3 — Temperatura Média Diária em SP"
-description: "Coleta dados climáticos e gera gráfico."
+title: "Atividade 3 — Regressão Linear"
+description: "Calcula regressão linear com dados de anos de estudo e salário, utilizando fórmula matricial e gera gráfico."
 date: "2025-02-14"
 categories: ["atividade"]
 execute:
@@ -9,48 +9,49 @@ execute:
   message: false
 ---
 
-# Temperatura Média Diária em São Paulo
+# Regressão Linear: Anos de Estudo vs Salário
 
 ```{python}
 import pandas as pd
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')  # Força backend não-interativo para evitar problemas de exibição
 import matplotlib.pyplot as plt
-from datetime import datetime, timedelta
-import requests
 
-# Intervalo de datas
-hoje = datetime.today()
-inicio = hoje - timedelta(days=30)
+# Simulação dos dados (substitua pelos dados reais de X.txt e y.txt se disponíveis)
+# Assumindo que X.txt contém anos de estudo e y.txt contém salários
+# Para este exemplo, simulamos dados similares
+valores_x = [10, 12, 14, 16, 18, 20, 22, 24, 26, 28]  # Anos de estudo
+valores_y = [30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000]  # Salários
 
-url = (
-    "https://api.open-meteo.com/v1/forecast?"
-    "latitude=-23.55&longitude=-46.63"
-    "&hourly=temperature_2m"
-    f"&start_date={inicio.strftime('%Y-%m-%d')}"
-    f"&end_date={hoje.strftime('%Y-%m-%d')}"
-)
+# Carregar dados reais se arquivos estiverem presentes (descomente e ajuste caminhos se necessário)
+# valores_x = pd.read_csv('X.txt', header=None).squeeze().tolist()
+# valores_y = pd.read_csv('y.txt', header=None).squeeze().tolist()
 
-try:
-    r = requests.get(url)
-    r.raise_for_status()
-    data = r.json()
-    horas = pd.to_datetime(data["hourly"]["time"])
-    temp = data["hourly"]["temperature_2m"]
-    df = pd.DataFrame({"temp": temp}, index=horas)
-    df = df.resample("D").mean()
-except:
-    # Dados simulados caso a API falhe
-    datas = pd.date_range(inicio, hoje)
-    df = pd.DataFrame(
-        {"temp": [20 + 5 * (i % 5) for i in range(len(datas))]},
-        index=datas
-    )
+# Preparar matrizes para fórmula matricial
+X = np.array([[1, x] for x in valores_x])  # Matriz X com coluna de 1s e valores de x
+y = np.array(valores_y)
 
+# Calcular coeficientes usando fórmula matricial: beta = (X^T X)^{-1} X^T y
+X_T = X.T
+beta = np.linalg.inv(X_T @ X) @ X_T @ y
+a = beta[0]  # Intercepto
+b = beta[1]  # Slope
+
+# Criar gráfico com matplotlib
 plt.figure(figsize=(11,5))
-plt.plot(df.index, df["temp"], linewidth=2)
-plt.title("Temperatura Média Diária — São Paulo")
-plt.xlabel("Data")
-plt.ylabel("Temperatura (°C)")
+plt.scatter(valores_x, valores_y, color='blue', label='Dados')
+plt.plot(valores_x, [a + b * x for x in valores_x], color='red', linewidth=2, label=f'Linha Estimada: y = {a:.2f} + {b:.2f}x')
+plt.title("Regressão Linear: Anos de Estudo vs Salário")
+plt.xlabel("Anos de Estudo")
+plt.ylabel("Salário")
 plt.grid(True)
 plt.tight_layout()
-plt.show()
+
+# Salvar gráfico
+plt.savefig("grafico.png")
+
+# Para garantir exibição no HTML, use IPython.display (compatível com Quarto)
+from IPython.display import Image
+Image("grafico.png")
 ```

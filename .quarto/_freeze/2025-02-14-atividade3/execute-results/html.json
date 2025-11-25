@@ -1,8 +1,8 @@
 {
-  "hash": "a77a7b2dff48c61dbc635b5765abd560",
+  "hash": "e9c21c247c19a17878a52d05a0995541",
   "result": {
     "engine": "jupyter",
-    "markdown": "---\ntitle: \"Atividade 3 — Temperatura Média Diária em SP\"\ndescription: \"Coleta dados climáticos e gera gráfico.\"\ndate: \"2025-02-14\"\ncategories: [\"atividade\"]\nexecute:\n  echo: false\n  warning: false\n  message: false\n---\n\n# Temperatura Média Diária em São Paulo\n\n::: {#9ae983d6 .cell execution_count=1}\n\n::: {.cell-output .cell-output-display}\n![](2025-02-14-atividade3_files/figure-html/cell-2-output-1.png){width=1046 height=470}\n:::\n:::\n\n\n",
+    "markdown": "---\ntitle: \"Atividade 3 — Regressão Linear\"\ndescription: \"Calcula regressão linear com dados de anos de estudo e salário, utilizando fórmula matricial e gera gráfico.\"\ndate: \"2025-02-14\"\ncategories: [\"atividade\"]\nexecute:\n  echo: false\n  warning: false\n  message: false\n---\n\n# Regressão Linear: Anos de Estudo vs Salário\n\n::: {#d5210735 .cell execution_count=1}\n\n::: {.cell-output .cell-output-display execution_count=1}\n![](2025-02-14-atividade3_files/figure-html/cell-2-output-1.png){}\n:::\n:::\n\n\n",
     "supporting": [
       "2025-02-14-atividade3_files"
     ],

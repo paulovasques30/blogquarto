@@ -18,13 +18,13 @@
     "href": "2025-02-14-atividade1.html",
     "title": "Atividade 1 — Cotação do Dólar por Período",
     "section": "",
-    "text": "Atividade 1 — Cotação do Dólar por Período\n\n\nErro na API, usando dados simulados: 500 Server Error: Internal Server Error for url: https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@i,dataFinalCotacao=@f)?@i='2012-07-01'&@f='2012-07-31'&$format=json"
+    "text": "Atividade 1 — Cotação do Dólar por Período\n\n\nErro na API, usando dados simulados: 500 Server Error: Internal Server Error for url: https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@i,dataFinalCotacao=@f)?@i='2025-07-01'&@f='2025-07-31'&$format=json"
   },
   {
     "objectID": "2025-02-14-atividade3.html",
     "href": "2025-02-14-atividade3.html",
-    "title": "Atividade 3 — Temperatura Média Diária em SP",
+    "title": "Atividade 3 — Regressão Linear",
     "section": "",
-    "text": "Temperatura Média Diária em São Paulo"
+    "text": "Regressão Linear: Anos de Estudo vs Salário"
   }
 ]

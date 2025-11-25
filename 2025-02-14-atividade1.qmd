@@ -21,7 +21,7 @@ import requests
 # =============================
 # 1. Definir mês/ano
 # =============================
-mm_yyyy = "072012"
+mm_yyyy = "072025"
 mes = mm_yyyy[:2]
 ano = mm_yyyy[2:]
 
